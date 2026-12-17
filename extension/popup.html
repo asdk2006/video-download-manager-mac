@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <b>Download Manager</b>
+    <span id="status"><i></i><span>Checking…</span></span>
+  </header>
+
+  <section id="offline" hidden>
+    <p><b>Download Manager is closed.</b></p>
+    <div class="cur-row"><button id="start" class="primary">Start Download Manager</button></div>
+    <div id="start-msg" class="msg bad" hidden></div>
+  </section>
+
+  <section id="current" hidden>
+    <div id="cur-title" class="cur-title"></div>
+    <div id="cur-site" class="cur-site"></div>
+    <div class="cur-row">
+      <select id="quality"></select>
+      <button id="dl" class="primary">Download this video</button>
+    </div>
+    <div id="cur-msg" class="msg" hidden></div>
+  </section>
+
+  <ul id="list"></ul>
+  <p id="empty" class="empty" hidden>No downloads yet. Open a YouTube video and press Download.</p>
+
+  <footer>
+    <button id="open">Open dashboard</button>
+    <span id="summary"></span>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

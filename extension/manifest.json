@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Download Manager",
+  "version": "0.3.0",
+  "description": "Download videos from YouTube, Facebook and other sites with the Download Manager app on your Mac.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0xdFbpnFTuMRLxdGKJmhAKejZRhLvejN+/I8+aAQvpSTt1UPvmVbs0Zlzihf6Yki4vX8FEpr+C/Na9n5fcBzi8kTV0o7OZeR2wafLEmXBflJO9DYursVIHt3kzk8wqQOla4H6Pl1IxqVBTvzClDJiV08gOY0ukZf0EpY1VzBIeYia9XF/Iil9+Yi1nzJuXDvQ2BJqhLfSPj3zBmyY2UDwmW1N448HmyDELZ09Gam/Rv+JQ9PLjaQFRkGa5MtljmHSaz7cDC4nkAGZ95lMxOq0DU7Dpvu3re3QyxBVBFTjhc92mbpUtqciITqvA+VLNV5kq4iesY4M6BIRJVfnUDBOwIDAQAB",
+  "minimum_chrome_version": "110",
+  "permissions": [
+    "alarms",
+    "storage",
+    "activeTab",
+    "nativeMessaging",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Download Manager",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://*.facebook.com/*",
+        "https://fb.watch/*",
+        "https://vimeo.com/*",
+        "https://*.vimeo.com/*",
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://mobile.twitter.com/*",
+        "https://www.instagram.com/*",
+        "https://www.tiktok.com/*",
+        "https://www.dailymotion.com/*",
+        "https://www.twitch.tv/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

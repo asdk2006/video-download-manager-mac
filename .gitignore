@@ -1,0 +1,9 @@
+# build output and downloaded tools (recreated by packaging/build-app.sh and start.sh)
+build/
+dist/
+bin/
+data/
+*.dmg
+.DS_Store
+__pycache__/
+*.pyc

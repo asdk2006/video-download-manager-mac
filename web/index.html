@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Download Manager</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+      <span>Download Manager</span>
+    </div>
+    <div class="spacer"></div>
+    <div id="conn" class="conn"><i></i><span>Connecting…</span></div>
+    <button id="btn-settings" class="ghost" type="button">Settings</button>
+  </header>
+
+  <main>
+    <div id="banner" class="banner" hidden></div>
+
+    <form id="add-form" class="add" autocomplete="off">
+      <input id="url" type="text" placeholder="Paste a video link here (YouTube, Facebook, Vimeo, X…)" spellcheck="false" aria-label="Video link">
+      <select id="quality" aria-label="Quality"></select>
+      <button class="primary" type="submit">Download</button>
+    </form>
+
+    <div class="summary">
+      <div id="summary-text">No downloads yet</div>
+      <button id="btn-clear" class="ghost small" type="button">Clear finished</button>
+    </div>
+
+    <ul id="list" class="list"></ul>
+
+    <div id="empty" class="empty" hidden>
+      <p><strong>Nothing here yet.</strong></p>
+      <p>Paste a video link above, or open a video in Chrome and click the <b>Download</b> button the extension adds. It works with YouTube, Facebook, and over a thousand other sites. Right-click any page or link to download it too.</p>
+    </div>
+  </main>
+
+  <dialog id="choice">
+    <h2>This video is part of a playlist</h2>
+    <p class="muted">Download just this video, or pick videos from the whole playlist?</p>
+    <div class="actions">
+      <button id="choice-cancel" class="ghost" type="button">Cancel</button>
+      <button id="choice-one" type="button">Just this video</button>
+      <button id="choice-list" class="primary" type="button">Choose from playlist…</button>
+    </div>
+  </dialog>
+
+  <dialog id="playlist">
+    <h2 id="pl-title">Playlist</h2>
+    <div id="pl-loading" class="muted">Reading the playlist… this can take a few seconds.</div>
+    <div id="pl-error" class="errtext" hidden></div>
+    <div id="pl-body" hidden>
+      <div class="pl-bar">
+        <label class="inline"><input type="checkbox" id="pl-all" checked> Select all</label>
+        <span id="pl-count" class="muted"></span>
+      </div>
+      <ul id="pl-list" class="pl-list"></ul>
+      <div id="pl-note" class="muted"></div>
+    </div>
+    <div class="actions">
+      <button id="pl-cancel" class="ghost" type="button">Cancel</button>
+      <button id="pl-add" class="primary" type="button" disabled>Download</button>
+    </div>
+  </dialog>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Settings</h2>
+
+      <label class="field">
+        <span>Save videos to</span>
+        <div class="row">
+          <input id="s-dir" type="text" spellcheck="false">
+          <button type="button" id="s-pick" class="ghost small">Choose…</button>
+        </div>
+      </label>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Downloads at the same time</span>
+          <select id="s-max"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        </label>
+        <label class="field">
+          <span>Connections per download</span>
+          <select id="s-conn"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select>
+        </label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Speed limit (empty = none)</span>
+          <input id="s-limit" type="text" placeholder="e.g. 2M or 500K" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>Default quality</span>
+          <select id="s-quality"></select>
+        </label>
+      </div>
+
+      <label class="check">
+        <input id="s-cookies" type="checkbox">
+        <span><b>Use my Chrome login</b><br><small>Needed for private or friends-only videos (for example on Facebook), age-restricted or members-only videos, or when a site says "log in" or "confirm you're not a bot". Sign in to the site in Chrome first. macOS will ask once for permission to read Chrome's saved login.</small></span>
+      </label>
+
+      <div class="about">
+        <div id="about-text"></div>
+        <button type="button" id="s-update" class="ghost small">Update yt-dlp</button>
+        <div id="update-log" class="muted"></div>
+      </div>
+
+      <div class="actions">
+        <button value="cancel" class="ghost" type="submit">Cancel</button>
+        <button id="s-save" class="primary" type="button">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
