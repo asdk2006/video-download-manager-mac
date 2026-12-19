@@ -441,7 +441,10 @@ $("s-save").addEventListener("click", async () => {
 poll();
 
 // ---------- donate ----------
-$("btn-donate").addEventListener("click", () => $("donate").showModal());
+function openDonate() { if (!$("donate").open) $("donate").showModal(); }
+$("btn-donate").addEventListener("click", openDonate);
+if (location.hash === "#donate") openDonate();
+window.addEventListener("hashchange", () => { if (location.hash === "#donate") openDonate(); });
 $("donate-close").addEventListener("click", () => $("donate").close());
 $("donate-copy").addEventListener("click", async () => {
   const text = $("donate-addr").textContent.trim();

@@ -83,6 +83,16 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       .catch((e) => sendResponse({ ok: false, error: e.message }));
     return true;
   }
+  if (msg && msg.type === "donate") {
+    startManager()
+      .catch(() => {})                                   // still open the tab; it explains if the app is closed
+      .then(() => chrome.tabs.query({ url: API + "/*" }))
+      .then((tabs) => tabs.length
+        ? chrome.tabs.update(tabs[0].id, { url: API + "/#donate", active: true })
+        : chrome.tabs.create({ url: API + "/#donate" }))
+      .then(() => sendResponse({ ok: true }));
+    return true;
+  }
   if (msg && msg.type === "addPlaylist") {
     callStartingIfNeeded("/api/add-playlist", { url: msg.url, quality: msg.quality })
       .then((r) => { sendResponse({ ok: true, ...r }); updateBadge(); })

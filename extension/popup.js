@@ -169,5 +169,10 @@ $("open").addEventListener("click", async () => {
   window.close();
 });
 
+$("donate").addEventListener("click", async () => {
+  await chrome.runtime.sendMessage({ type: "donate" });
+  window.close();
+});
+
 detectCurrentVideo().then(poll);
 setInterval(poll, 1000);

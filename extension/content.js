@@ -232,6 +232,19 @@
       b.addEventListener("click", (e) => { e.stopPropagation(); downloadPlaylist(quality, pl); });
       menuEl.appendChild(b);
     }
+    const hr2 = document.createElement("div");
+    hr2.className = "ytdm-sep";
+    menuEl.appendChild(hr2);
+    const don = document.createElement("button");
+    don.type = "button";
+    don.className = "ytdm-donate";
+    don.textContent = "♥ Support this project";
+    don.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeMenu();
+      chrome.runtime.sendMessage({ type: "donate" });
+    });
+    menuEl.appendChild(don);
     document.documentElement.appendChild(menuEl);
     const r = wrap.getBoundingClientRect();           // fixed position: never clipped by YouTube's row
     const mh = menuEl.offsetHeight;
