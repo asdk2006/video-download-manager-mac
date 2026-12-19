@@ -103,3 +103,12 @@ Double-click **`Start Download Manager.command`** or run `./start.sh`. This uses
 - The port is `8765`. To change it, set `DLM_PORT` and edit the port in `extension/manifest.json`, `background.js` and `popup.js`.
 - Optional: installing `deno` (or `node`) lets yt-dlp solve YouTube's JavaScript challenges; the app uses it automatically if found.
 - The Chrome extension must still be loaded by hand (Developer mode → Load unpacked). Chrome only installs one-click extensions from the Chrome Web Store, which needs a developer account.
+
+## Support the project
+
+This app is free and open source. If it saves you time, you can donate **USDT** (completely optional):
+
+- Network: **Tron (TRC-20)**
+- Address: `TBwce5ecG8pop6Sjhc8CJsjKWVN7931xXB`
+
+Send only USDT on the Tron (TRC-20) network to this address; coins sent on any other network cannot be recovered. The dashboard also has a **♥ Donate** button that shows this address with a Copy button.

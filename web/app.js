@@ -439,3 +439,19 @@ $("s-save").addEventListener("click", async () => {
 });
 
 poll();
+
+// ---------- donate ----------
+$("btn-donate").addEventListener("click", () => $("donate").showModal());
+$("donate-close").addEventListener("click", () => $("donate").close());
+$("donate-copy").addEventListener("click", async () => {
+  const text = $("donate-addr").textContent.trim();
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {                                     // older browsers: select the text so Cmd+C works
+    const r = document.createRange(); r.selectNodeContents($("donate-addr"));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    toast("Press Cmd+C to copy the address.");
+    return;
+  }
+  toast("Address copied. Thank you!");
+});

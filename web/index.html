@@ -15,6 +15,7 @@
     </div>
     <div class="spacer"></div>
     <div id="conn" class="conn"><i></i><span>Connecting…</span></div>
+    <button id="btn-donate" class="ghost" type="button">♥ Donate</button>
     <button id="btn-settings" class="ghost" type="button">Settings</button>
   </header>
 
@@ -118,6 +119,18 @@
         <button id="s-save" class="primary" type="button">Save</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="donate">
+    <h2>Support this project</h2>
+    <p class="muted">This app is free. If it saves you time, you can say thanks with a small USDT donation. It is completely optional.</p>
+    <div class="addr-label">USDT on the <b>Tron (TRC-20)</b> network</div>
+    <div class="addr-row">
+      <code id="donate-addr">TBwce5ecG8pop6Sjhc8CJsjKWVN7931xXB</code>
+      <button id="donate-copy" class="primary" type="button">Copy</button>
+    </div>
+    <p class="warn">Send only USDT on the Tron (TRC-20) network to this address. Coins sent on any other network will be lost.</p>
+    <div class="actions"><button id="donate-close" class="ghost" type="button">Close</button></div>
   </dialog>
 
   <div id="toast" class="toast" role="status" hidden></div>
