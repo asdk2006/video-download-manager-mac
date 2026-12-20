@@ -107,6 +107,8 @@ async function poll() {
   }
 }
 
+let listUrl = "";
+
 async function detectCurrentVideo() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab || !tab.url) return;
@@ -119,7 +121,15 @@ async function detectCurrentVideo() {
     const v = u.pathname === "/watch" ? u.searchParams.get("v") : null;
     if (v && /^[\w-]{11}$/.test(v)) currentUrl = "https://www.youtube.com/watch?v=" + v;
     else if (m) currentUrl = "https://www.youtube.com/shorts/" + m[1];
-    if (!currentUrl) return;                                              // YouTube page without a single video
+    const list = u.searchParams.get("list") || "";
+    if (/^[\w-]{10,60}$/.test(list) && !list.startsWith("RD") && (u.pathname === "/playlist" || currentUrl)) {
+      listUrl = "https://www.youtube.com/playlist?list=" + list;
+      $("dl-list").hidden = false;
+    }
+    if (!currentUrl) {                                                    // no single video on this page
+      if (!listUrl) return;
+      $("dl").hidden = true;                                              // a playlist page: only the playlist button
+    }
   } else {
     u.hash = "";
     currentUrl = u.toString();                                            // any other site: let yt-dlp decide
@@ -145,6 +155,23 @@ $("dl").addEventListener("click", async () => {
   } catch (e) {
     msg.textContent = e.message; msg.className = "msg bad"; msg.hidden = false;
   }
+});
+
+$("dl-list").addEventListener("click", async () => {
+  const msg = $("cur-msg"), b = $("dl-list");
+  msg.className = "msg"; msg.textContent = "Reading the playlist…"; msg.hidden = false;
+  b.disabled = true;
+  try {
+    await chrome.storage.local.set({ quality: $("quality").value });
+    const r = await chrome.runtime.sendMessage({ type: "addPlaylist", url: listUrl, quality: $("quality").value });
+    if (!r || !r.ok) throw new Error((r && r.error) || "Could not add the playlist.");
+    const skipped = (r.exists || 0) + (r.duplicate || 0);
+    msg.textContent = "Added " + r.added + " video" + (r.added === 1 ? "" : "s") + (skipped ? " (" + skipped + " already there)" : "") + ".";
+    rendered = ""; poll();
+  } catch (e) {
+    msg.textContent = e.message; msg.className = "msg bad";
+  }
+  b.disabled = false;
 });
 
 $("start").addEventListener("click", async () => {

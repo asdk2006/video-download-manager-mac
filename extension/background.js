@@ -115,6 +115,15 @@ chrome.runtime.onInstalled.addListener(() => {
   });
 });
 
+// A YouTube playlist address (not a single video, and not an endless "Mix").
+function isPlaylistUrl(url) {
+  try {
+    const u = new URL(url);
+    const list = u.searchParams.get("list") || "";
+    return /(^|\.)youtube\.com$/.test(u.hostname) && u.pathname === "/playlist" && list.length >= 10 && !list.startsWith("RD");
+  } catch (_) { return false; }
+}
+
 // Show the result as a small message on the page (right-clicking gives no other feedback).
 function showToastInTab(tabId, text, bad) {
   if (tabId == null) return Promise.reject(new Error("no tab"));
@@ -148,6 +157,13 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   });
   try {
     const { quality } = await chrome.storage.local.get("quality");
+    if (isPlaylistUrl(url)) {
+      say("Reading the playlist…");
+      const p = await callStartingIfNeeded("/api/add-playlist", { url, quality: quality || "1080" });
+      say("Added " + p.added + " video" + (p.added === 1 ? "" : "s") + " from “" + p.name + "”");
+      updateBadge();
+      return;
+    }
     say("Sending to Download Manager…");
     const r = await callStartingIfNeeded("/api/add", { url, quality: quality || "1080" });
     say(r.result === "added" ? "Added to Download Manager" :

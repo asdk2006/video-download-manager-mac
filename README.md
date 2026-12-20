@@ -45,6 +45,8 @@ The app uses yt-dlp, which understands Facebook, Vimeo, X (Twitter), Instagram, 
 2. **Right-click** any page, video or link and choose **Download with Download Manager**. This works on every site.
 3. **Toolbar icon.** Click the extension icon on any page and press **Download this video**. Or paste a link in the dashboard.
 
+**Whole YouTube playlist:** open the playlist page and press the **Playlist** button, or right-click a playlist link and choose **Download with Download Manager**, or use **Download whole playlist** in the extension popup, or paste the playlist link in the dashboard. A download that YouTube refuses for a moment is retried automatically.
+
 Notes:
 - **Private or friends-only videos** (common on Facebook) need your login: sign in to the site in Chrome, then turn on **Use my Chrome login** in the dashboard's Settings.
 - Some sites list no resolution, so the chosen quality is only a best effort there; you get the best the site offers.

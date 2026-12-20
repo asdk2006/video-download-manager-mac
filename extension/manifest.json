@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Download Manager",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Download videos from YouTube, Facebook and other sites with the Download Manager app on your Mac.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0xdFbpnFTuMRLxdGKJmhAKejZRhLvejN+/I8+aAQvpSTt1UPvmVbs0Zlzihf6Yki4vX8FEpr+C/Na9n5fcBzi8kTV0o7OZeR2wafLEmXBflJO9DYursVIHt3kzk8wqQOla4H6Pl1IxqVBTvzClDJiV08gOY0ukZf0EpY1VzBIeYia9XF/Iil9+Yi1nzJuXDvQ2BJqhLfSPj3zBmyY2UDwmW1N448HmyDELZ09Gam/Rv+JQ9PLjaQFRkGa5MtljmHSaz7cDC4nkAGZ95lMxOq0DU7Dpvu3re3QyxBVBFTjhc92mbpUtqciITqvA+VLNV5kq4iesY4M6BIRJVfnUDBOwIDAQAB",
   "minimum_chrome_version": "110",

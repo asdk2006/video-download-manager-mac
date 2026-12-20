@@ -27,7 +27,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-APP_VERSION = "0.3.0"
+APP_VERSION = "0.3.1"
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -241,6 +241,11 @@ def pretty_site(key: str) -> str:
     if key == "Generic":
         return ""
     return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", key)
+
+
+# failures that usually go away if the download is simply started again
+TEMPORARY_ERRORS = re.compile(r"HTTP Error (403|429|500|502|503)|timed out|Connection reset|Remote end closed|"
+                              r"Temporary failure|IncompleteRead", re.I)
 
 
 def friendly_error(raw: str):
@@ -505,7 +510,7 @@ class Manager:
             if not it:
                 raise KeyError(id)
             if it["status"] in ("paused", "error", "cancelled"):
-                it.update(status="queued", error="", hint="", speed=0, eta=None)
+                it.update(status="queued", error="", hint="", speed=0, eta=None, auto_retries=0, not_before=0)
         self._save()
 
     def cancel(self, id):
@@ -684,7 +689,10 @@ class Manager:
             try:
                 with self.lock:
                     active = sum(1 for i in self.items.values() if i["status"] in ACTIVE)
-                    queued = sorted((i for i in self.items.values() if i["status"] == "queued"), key=lambda i: i["added"])
+                    now = time.time()
+                    queued = sorted((i for i in self.items.values()
+                                     if i["status"] == "queued" and i.get("not_before", 0) <= now),
+                                    key=lambda i: i["added"])
                     for it in queued:
                         if active >= self.settings["max_concurrent"]:
                             break
@@ -882,7 +890,12 @@ class Manager:
                 errs = [l for l in tail if "ERROR" in l]
                 msg = (errs[-1] if errs else (tail[-1] if tail else "yt-dlp failed (code %s)" % rc))
                 msg = re.sub(r"^ERROR:\s*(\[[^\]]+\]\s*)?([A-Za-z0-9_-]{11}:\s*)?", "", msg).strip()
-                it.update(status="error", error=msg[:400], hint=friendly_error(msg) or "")
+                tries = it.get("auto_retries", 0)
+                if tries < 2 and TEMPORARY_ERRORS.search(msg):
+                    # sites (YouTube especially, on long playlists) refuse a request now and then
+                    it.update(status="queued", stage="Retrying", auto_retries=tries + 1, not_before=time.time() + 5)
+                else:
+                    it.update(status="error", error=msg[:400], hint=friendly_error(msg) or "")
         self._save()
 
     def shutdown(self):

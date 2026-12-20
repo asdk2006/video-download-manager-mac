@@ -31,3 +31,5 @@ li.error .bar > div, li.cancelled .bar > div { background: var(--bad); }
 footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; color: var(--muted); font-size: 12px; }
 footer { gap: 8px; }
 footer #summary { margin-left: auto; }
+.pl-row { margin-top: 8px; }
+.pl-row:has(> [hidden]) { display: none; }

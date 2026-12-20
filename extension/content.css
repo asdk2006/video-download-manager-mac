@@ -21,6 +21,13 @@
   margin: 0;
   border-radius: 20px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  z-index: 2147483000;     /* above the site's own side menu and bars */
+  direction: ltr;
+}
+/* right-to-left pages (Arabic, Hebrew) keep their side menu on the right, so use the left corner */
+html[dir="rtl"] #ytdm-wrap.floating {
+  right: auto;
+  left: 20px;
 }
 #ytdm-wrap button {
   all: unset;
